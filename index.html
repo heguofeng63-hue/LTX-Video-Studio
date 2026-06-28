@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LTX Video Studio - AI视频创作桌面工具</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0a0a0a;
+      color: #eaeaea;
+      line-height: 1.6;
+    }
+
+    /* 导航 */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+    nav a { color: #aaa; text-decoration: none; margin-left: 30px; font-size: 15px; transition: color 0.2s; }
+    nav a:hover { color: #fff; }
+    nav .btn-download {
+      background: linear-gradient(135deg, #6c5ce7, #8e44ad);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      color: #fff !important;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    nav .btn-download:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* 首屏 */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      padding: 60px 20px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 30%, #1a1a2e 0%, #0a0a0a 70%);
+    }
+    .hero-content { max-width: 800px; }
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(to right, #ffffff, #c0b3f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 20px;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+    .hero .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6c5ce7, #8e44ad);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(108, 92, 231, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(108, 92, 231, 0.5); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #eaeaea;
+      background: transparent;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.4); }
+
+    /* 特性 */
+    .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 50px;
+      background: linear-gradient(to right, #ffffff, #a29bfe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 40px 28px;
+      transition: all 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    .feature-card:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(108, 92, 231, 0.4);
+      transform: translateY(-4px);
+    }
+    .feature-card .icon { font-size: 36px; margin-bottom: 18px; }
+    .feature-card h3 { font-size: 22px; margin-bottom: 12px; font-weight: 600; }
+    .feature-card p { color: #999; font-size: 15px; line-height: 1.7; }
+
+    /* 下载区块 */
+    .download {
+      background: radial-gradient(circle at 30% 50%, #1e1a2e, #0a0a0a);
+      text-align: center;
+    }
+    .download .btn {
+      margin: 10px;
+      font-size: 18px;
+      padding: 18px 40px;
+    }
+    .download .note {
+      color: #777;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+
+    /* 激活说明 */
+    .activation p {
+      text-align: center;
+      color: #888;
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    .activation ol {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 0 20px;
+      list-style: decimal;
+      color: #ccc;
+      font-size: 15px;
+    }
+    .activation ol li { margin-bottom: 12px; }
+
+    /* 页脚 */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #555;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer a { color: #6c5ce7; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 40px; }
+      nav { padding: 16px 24px; }
+      nav a { margin-left: 16px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航 -->
+  <nav>
+    <div class="logo">🎬 LTX Studio</div>
+    <div>
+      <a href="#features">功能</a>
+      <a href="#download" class="btn-download">下载</a>
+    </div>
+  </nav>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>LTX Video Studio</h1>
+      <p>基于 ComfyUI 的 AI 视频生成桌面工具<br>一键启动，专业工作流，本地 GPU 运行，保护数据隐私</p>
+      <div class="btn-group">
+        <a href="https://pan.quark.cn/s/b60c8001d3a7" class="btn btn-primary" target="_blank">⬇️ 立即下载 (Windows)</a>
+        <a href="#features" class="btn btn-outline">了解功能</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能特性 -->
+  <section class="section" id="features">
+    <h2 class="section-title">为什么选择 LTX Video Studio</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>一键启动</h3>
+        <p>无需手动安装依赖，自动配置 ComfyUI 环境，双击即用。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎨</div>
+        <h3>专业工作流</h3>
+        <p>内置多种高质量视频生成流程，涵盖图生视频、文生视频等。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔒</div>
+        <h3>本地运行</h3>
+        <p>所有生成任务在本地 GPU 完成，你的素材永不离开电脑。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🖥️</div>
+        <h3>桌面级体验</h3>
+        <p>独立窗口，无浏览器干扰，黑暗主题，可拖动，最小尺寸锁定。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📦</div>
+        <h3>便携打包</h3>
+        <p>便携版无需安装，拷贝即用，内嵌所有前端文件。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔑</div>
+        <h3>激活码保护</h3>
+        <p>离线激活机制，一机一码，保护你的软件不被未授权使用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载区块 -->
+  <section class="section download" id="download">
+    <h2 class="section-title">立即获取</h2>
+    <p style="color: #aaa; margin-bottom: 30px;">适用于 Windows 10/11，支持 NVIDIA 显卡（建议 8GB 显存以上）</p>
+    <a href="https://pan.quark.cn/s/b60c8001d3a7" class="btn btn-primary" target="_blank">⬇️ 从夸克网盘下载</a>
+    <p class="note">文件较大，建议使用网盘客户端下载</p>
+  </section>
+
+  <!-- 激活说明 -->
+  <section class="section activation" id="activation">
+    <h2 class="section-title">激活说明</h2>
+    <p>软件首次启动时会显示机器码，请将机器码发送给管理员获取激活码。</p>
+    <ol>
+      <li>打开 LTX Video Studio，窗口显示 <strong>16 位机器码</strong>。</li>
+      <li>将机器码发送给软件提供者。</li>
+      <li>收到激活码后，输入并点击“激活”。</li>
+      <li>激活成功后，配置 Python 和 ComfyUI 路径即可开始使用。</li>
+    </ol>
+    <p style="margin-top: 20px;">激活码离线验证，无需联网。<br>联系邮箱：<a href="mailto:1298082188@qq.com" style="color: #6c5ce7;">1298082188@qq.com</a></p>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>&copy; 2026 LTX Video Studio. 保留所有权利。 | 联系方式：<a href="mailto:1298082188@qq.com">1298082188@qq.com</a></p>
+  </footer>
+</body>
+</html>
